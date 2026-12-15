@@ -16,12 +16,19 @@ ENTRY = (
 
 
 def build_entry() -> str:
-    return ENTRY
+    """Assemble the excuse: the cat, the backup shirt, the surrender."""
+    opening = "Sorry I'm late — my cat sat on my clean shirt,"
+    middle = "looked offended by the backup,"
+    ending = "and I respected the review process."
+    return f"{opening} {middle} {ending}"
 
 
 def check_entry(entry: str) -> None:
-    assert "\n" not in entry
-    assert 0 < len(entry) <= MAX_CHARS
+    """Enforce the gate and keep the cat's verdict in the line."""
+    assert "\n" not in entry, "entry must be one line"
+    assert 0 < len(entry) <= MAX_CHARS, f"entry is {len(entry)} characters"
+    assert entry.strip(), "entry must not be blank"
+    assert "review process" in entry, "the punchline must stay"
 
 
 def main() -> None:
